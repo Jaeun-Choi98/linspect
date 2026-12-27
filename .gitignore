@@ -1,0 +1,4 @@
+env.ini
+dist/
+reports/
+.DS_Store
