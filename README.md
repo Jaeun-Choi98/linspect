@@ -7,7 +7,7 @@ Linux 서버 한 대를 읽기 전용으로 점검하고 Markdown 보고서를 �
 
 ```sh
 make test
-make build   # dist/에 서버용(amd64, arm64)과 이 컴퓨터용(linspect) 바이너리, example.env.ini 생성
+make build   # dist/에 서버용(amd64, arm64)과 이 컴퓨터용(linspect), Windows용(linspect.exe) 바이너리, example.env.ini 생성
 ```
 
 ## 서버에서 직접 실행
@@ -42,8 +42,9 @@ sudo ./linspect-amd64     # 전체 항목 수집
 ./linspect remote -port 2222 root@10.0.0.5
 ```
 
+- Windows에서는 PowerShell이나 명령 프롬프트에서 `.\linspect.exe remote ...`로 실행합니다. Windows의 OpenSSH 클라이언트(`ssh`)가 필요합니다.
 - 옵션은 호스트보다 앞에 적습니다. `-config`, `-out`도 쓸 수 있으며 이 컴퓨터의 경로입니다.
-- `linspect`와 같은 폴더에 `linspect-amd64`, `linspect-arm64`가 있어야 합니다. 서버에 맞는 파일을 자동으로 골라 보냅니다.
+- `linspect`(Windows는 `linspect.exe`)와 같은 폴더에 `linspect-amd64`, `linspect-arm64`가 있어야 합니다. 서버에 맞는 파일을 자동으로 골라 보냅니다.
 - 보고서는 이 컴퓨터의 `reports/<호스트>/YYYY-MM-DD_HH-MM-SS/inspection.md`에 저장됩니다. 폴더 이름은 이 컴퓨터의 시각, 보고서 안의 시각은 서버의 시각입니다.
 - 이 컴퓨터의 `ssh` 명령을 사용하므로 키, 점프 호스트, 별칭은 `~/.ssh/config`를 그대로 따릅니다. 비밀번호 인증이면 ssh가 직접 한 번 묻습니다.
 - `-sudo`는 서버의 sudo가 비밀번호를 요구할 때만 터미널에서 묻습니다. 입력한 값은 SSH 연결로 전달만 하고 저장하지 않습니다. 틀리면 재시도하지 않고 종료합니다. 터미널이 없는 환경(cron 등)에서는 비밀번호 없는 sudo나 root 접속이 필요합니다.
