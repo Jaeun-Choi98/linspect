@@ -38,7 +38,7 @@ sudo ./linspect-amd64     # 전체 항목 수집
 
 ```sh
 ./linspect remote ops@10.0.0.5               # 일반 사용자 권한
-./linspect remote -sudo ops@10.0.0.5         # 비밀번호 없는 sudo가 가능한 계정
+./linspect remote -sudo ops@10.0.0.5         # sudo로 전체 항목 수집. 필요하면 비밀번호를 물음
 ./linspect remote -port 2222 root@10.0.0.5
 ```
 
@@ -46,6 +46,7 @@ sudo ./linspect-amd64     # 전체 항목 수집
 - `linspect`와 같은 폴더에 `linspect-amd64`, `linspect-arm64`가 있어야 합니다. 서버에 맞는 파일을 자동으로 골라 보냅니다.
 - 보고서는 이 컴퓨터의 `reports/<호스트>/YYYY-MM-DD_HH-MM-SS/inspection.md`에 저장됩니다. 폴더 이름은 이 컴퓨터의 시각, 보고서 안의 시각은 서버의 시각입니다.
 - 이 컴퓨터의 `ssh` 명령을 사용하므로 키, 점프 호스트, 별칭은 `~/.ssh/config`를 그대로 따릅니다. 비밀번호 인증이면 ssh가 직접 한 번 묻습니다.
+- `-sudo`는 서버의 sudo가 비밀번호를 요구할 때만 터미널에서 묻습니다. 입력한 값은 SSH 연결로 전달만 하고 저장하지 않습니다. 틀리면 재시도하지 않고 종료합니다. 터미널이 없는 환경(cron 등)에서는 비밀번호 없는 sudo나 root 접속이 필요합니다.
 - 서버에는 실행 파일과 설정만 임시 폴더(`/tmp`, `/var/tmp`, 홈 폴더 중 실행 가능한 곳)에 잠시 두고 끝나면 삭제합니다. Ctrl-C로 끊으면 서버의 점검은 측정 간격만큼 더 돌다가 스스로 끝나고 삭제됩니다. 점검 중 서버가 꺼지거나 강제 종료되면 `linspect.*` 폴더가 남을 수 있습니다.
 - `env.ini`의 `TARGETS` 통신 확인은 이 컴퓨터가 아니라 점검 대상 서버에서 실행됩니다.
 

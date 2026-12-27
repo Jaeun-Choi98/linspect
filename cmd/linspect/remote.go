@@ -20,7 +20,7 @@ func runRemote(args []string) int {
 		fmt.Fprintln(fl.Output(), "사용법: linspect remote [옵션] [사용자@]호스트\n\n옵션(호스트보다 앞에 적습니다):")
 		fl.PrintDefaults()
 	}
-	sudo := fl.Bool("sudo", false, "서버에서 비밀번호 없는 sudo로 점검")
+	sudo := fl.Bool("sudo", false, "서버에서 sudo로 점검. 비밀번호가 필요하면 입력받음")
 	port := fl.Int("port", 0, "SSH 포트 (기본값: ssh 설정을 따름)")
 	configPath := fl.String("config", "", "이 컴퓨터의 설정 파일 경로 (기본값: 실행 파일 폴더의 env.ini, 없으면 내장 기본값)")
 	out := fl.String("out", "", "이 컴퓨터의 보고서 저장 폴더 (설정 파일의 REPORT.DIR보다 우선)")
@@ -59,7 +59,7 @@ func runRemote(args []string) int {
 	start := time.Now()
 	fmt.Fprintf(os.Stderr, "%s에 접속합니다.\n", target)
 	content, err := remote.Run(remote.Options{
-		Target: target, Port: *port, Sudo: *sudo, BinDir: filepath.Dir(exe), Config: conf,
+		Target: target, Port: *port, Sudo: *sudo, BinDir: filepath.Dir(exe), Config: conf, AskPassword: readPassword,
 	}, os.Stderr)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "원격 점검 실패:", err)
